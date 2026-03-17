@@ -24,10 +24,11 @@ def validacion(parametro, valor):
             print("La nota debe ser mayor a 0 y menor a 5.0")
     return resultado
 
-def notas():
+def notas(contador):
     validador = True
+    
     while validador == True:
-        nota = float(input("Ingrese la nota del estudiante: "))
+        nota = float(input(f"Ingrese la nota {contador} del estudiante: "))
         validador=validacion("nota", nota)
     return(nota)
 
@@ -52,9 +53,9 @@ def registrar_estudiante():
         edad = int(input("Ingrese la edad del estudiante: "))
         validador=validacion("edad", edad)
     
-    nota1 = notas()
-    nota2 = notas()
-    nota3 = notas()
+    nota1 = notas(1)
+    nota2 = notas(2)
+    nota3 = notas(3)
     promedioEstudiante, estado = promedio(nota1,nota2,nota3)
 
     estudiante = {"nombre": nombre,
